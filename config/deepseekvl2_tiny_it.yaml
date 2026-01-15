@@ -1,0 +1,28 @@
+model:
+  model_id: "deepseek-ai/deepseek-vl2-tiny"
+  batch_size: 1
+  max_tokens: 1024
+  temperature: 0.1
+  num_workers: null
+
+data:
+  input_csv: "./sample_data.csv"
+  media_dir: "./media"
+  image_column: "image_id"
+  num_samples: null
+
+task:
+  prompt_template: |
+    Analyze this image and answer the following question.
+    
+    Question: {{question}}?
+    
+    Respond with JSON in this format:
+    {"answer": "your answer", "reason": "brief explanation"}
+  
+  prompt_columns:
+    - question
+
+output:
+  output_csv: "results/dsvl2.csv"
+  include_raw_response: true
